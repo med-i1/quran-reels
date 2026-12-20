@@ -13,14 +13,23 @@
       href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BAywdEI5.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D9PBVNbb.css">
+    <script type="module" crossorigin src="./assets/index-BFk0VhCI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-Lftorjl0.css">
   </head>
   <body>
-    <header class="top">
-      <h1>ريلز القرآن</h1>
-      <p>اختار الآيات والقارئ، ونزّل الفيديو.</p>
+    <header class="site-bar">
+      <a class="brand" href="./">ريلز القرآن</a>
+      <nav aria-label="صفحات الموقع">
+        <a href="./" aria-current="page">الرئيسية</a>
+        <a href="./privacy.html">الخصوصية</a>
+        <a href="./maker.html">الصانع</a>
+      </nav>
     </header>
+
+    <div class="top">
+      <h1>اعمل فيديو تلاوة</h1>
+      <p>اختار الآيات والقارئ، ونزّل الفيديو.</p>
+    </div>
 
     <main class="layout">
       <form id="form" novalidate>
@@ -36,7 +45,7 @@
             </div>
             <div class="field">
               <label for="to">إلى آية</label>
-              <input id="to" type="number" inputmode="numeric" min="1" value="5" aria-describedby="rangeHint" required />
+              <input id="to" type="number" inputmode="numeric" min="1" value="1" aria-describedby="rangeHint" required />
             </div>
           </div>
           <p class="hint" id="rangeHint">لحد 20 آية في الفيديو.</p>
@@ -90,9 +99,12 @@
     </main>
 
     <footer class="foot">
-      النص والترجمة من <a href="https://alquran.cloud" target="_blank" rel="noopener">AlQuran Cloud</a>،
-      التلاوات من <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a>،
-      والخلفيات من <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.
-    </footer>
+      <p>تم إنشاء الموقع بواسطة <a href="./maker.html">أحمد علاء</a>.</p>
+      <p>
+        النص والترجمة من <a href="https://alquran.cloud" target="_blank" rel="noopener">AlQuran Cloud</a>،
+        التلاوات من <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a>،
+        والخلفيات من <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.
+      </p>
+    </footer>
   </body>
 </html>
