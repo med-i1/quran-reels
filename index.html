@@ -13,8 +13,8 @@
       href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-B2gPd8wt.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/style-Lftorjl0.css">
+    <script type="module" crossorigin src="./assets/index-DF4EYkOU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-BNi2vlwL.css">
   </head>
   <body>
     <header class="site-bar">
@@ -74,6 +74,14 @@
               <label><input type="radio" name="size" value="1.15" /><span>كبير</span></label>
             </div>
           </div>
+          <div class="field">
+            <span class="label" id="resolutionLabel">دقة الفيديو</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="resolutionLabel" aria-describedby="resolutionHint">
+              <label><input type="radio" name="resolution" value="720" checked /><span dir="ltr">720p</span></label>
+              <label><input type="radio" name="resolution" value="1080" /><span dir="ltr">1080p</span></label>
+            </div>
+          </div>
+          <p class="hint" id="resolutionHint">1080p أوضح، بس بياخد وقت وإنترنت أكتر في التنزيل.</p>
         </fieldset>
 
         <p class="error" id="error" role="alert" hidden></p>
