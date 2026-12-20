@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="اعمل فيديو تلاوة قرآن رأسي أو أفقي بخلفيات طبيعة وترجمة، مجانًا ومن متصفحك." />
+    <meta name="theme-color" content="#ffffff" />
+    <title>ريلز القرآن | فيديوهات تلاوة مجانية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-BAywdEI5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D9PBVNbb.css">
+  </head>
+  <body>
+    <header class="top">
+      <h1>ريلز القرآن</h1>
+      <p>اختار الآيات والقارئ، ونزّل الفيديو.</p>
+    </header>
+
+    <main class="layout">
+      <form id="form" novalidate>
+        <fieldset id="fields">
+          <div class="field">
+            <label for="surah">السورة</label>
+            <select id="surah" required><option>جاري تحميل السور…</option></select>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="from">من آية</label>
+              <input id="from" type="number" inputmode="numeric" min="1" value="1" required />
+            </div>
+            <div class="field">
+              <label for="to">إلى آية</label>
+              <input id="to" type="number" inputmode="numeric" min="1" value="5" aria-describedby="rangeHint" required />
+            </div>
+          </div>
+          <p class="hint" id="rangeHint">لحد 20 آية في الفيديو.</p>
+
+          <div class="field">
+            <label for="reciter">القارئ</label>
+            <select id="reciter"></select>
+          </div>
+          <div class="field">
+            <label for="translation">الترجمة</label>
+            <select id="translation"></select>
+          </div>
+
+          <div class="field">
+            <span class="label" id="formatLabel">المقاس</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="formatLabel">
+              <label><input type="radio" name="format" value="portrait" checked /><span>رأسي</span></label>
+              <label><input type="radio" name="format" value="landscape" /><span>أفقي</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label" id="sizeLabel">حجم الخط</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="sizeLabel">
+              <label><input type="radio" name="size" value="0.85" /><span>صغير</span></label>
+              <label><input type="radio" name="size" value="1" checked /><span>متوسط</span></label>
+              <label><input type="radio" name="size" value="1.15" /><span>كبير</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <p class="error" id="error" role="alert" hidden></p>
+        <button type="submit" class="btn primary wide" id="createBtn">إنشاء المعاينة</button>
+      </form>
+
+      <section class="stage" id="stage" aria-label="المعاينة">
+        <div class="canvas-wrap">
+          <canvas id="canvas" width="720" height="1280" aria-label="معاينة الفيديو"></canvas>
+          <p class="placeholder" id="placeholder">المعاينة هتظهر هنا</p>
+        </div>
+        <div class="progress" id="progressBox" hidden>
+          <div class="bar"><span id="progressBar"></span></div>
+          <p id="progressText" aria-live="polite"></p>
+        </div>
+        <div class="player">
+          <button type="button" class="btn" id="playBtn" disabled>تشغيل</button>
+          <button type="button" class="btn" id="shuffleBtn" disabled>غيّر الخلفيات</button>
+          <button type="button" class="btn primary" id="exportBtn" disabled>تنزيل الفيديو</button>
+        </div>
+        <p class="hint" id="support" hidden></p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      النص والترجمة من <a href="https://alquran.cloud" target="_blank" rel="noopener">AlQuran Cloud</a>،
+      التلاوات من <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a>،
+      والخلفيات من <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.
+    </footer>
+  </body>
+</html>
