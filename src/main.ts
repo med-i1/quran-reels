@@ -80,10 +80,9 @@ async function init() {
     surahs = await fetchSurahs();
     surahSel.innerHTML = '';
     surahs.forEach((s) => surahSel.add(new Option(`${s.number}. ${s.name.replace('سُورَةُ ', '')} (${s.numberOfAyahs} آية)`, String(s.number))));
-    // Defaults to the sample the site was modelled on: Al-Mu'minun 36-44.
-    surahSel.value = '23';
-    fromIn.value = '36';
-    toIn.value = '44';
+    // Opens on the first ayah of Al-Fatiha.
+    surahSel.value = '1';
+    fromIn.value = toIn.value = '1';
     clampRange();
   } catch (e) {
     showError((e as Error).message + '. اتأكد من الإنترنت وحدّث الصفحة.');

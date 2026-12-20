@@ -30,9 +30,10 @@ export const RECITERS: Reciter[] = [
   { id: 'Abdullah_Basfar_192kbps', name: 'عبد الله بصفر' },
 ];
 
+// The first one is the default.
 export const TRANSLATIONS = [
-  { id: 'en.sahih', name: 'English (Sahih International)', dir: 'ltr' as const },
   { id: 'none', name: 'من غير ترجمة', dir: 'rtl' as const },
+  { id: 'en.sahih', name: 'English (Sahih International)', dir: 'ltr' as const },
   { id: 'fr.hamidullah', name: 'Français (Hamidullah)', dir: 'ltr' as const },
   { id: 'id.indonesian', name: 'Bahasa Indonesia', dir: 'ltr' as const },
   { id: 'tr.diyanet', name: 'Türkçe (Diyanet)', dir: 'ltr' as const },
