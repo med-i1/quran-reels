@@ -5,7 +5,7 @@ import { exportSupport, type ExportSupport } from './render/export';
 import { buildTimeline } from './render/timeline';
 import { $ } from './ui/dom';
 import { downloadVideo } from './ui/download';
-import { clampRange, currentChoices, currentFormat, currentTextScale, form, loadSurahs, lockFields, onFormatChange, onTextScaleChange } from './ui/form';
+import { clampRange, currentChoices, currentFormat, currentResolution, currentTextScale, form, limitResolutions, loadSurahs, lockFields, onFormatChange, onTextScaleChange } from './ui/form';
 import { applyFormat, currentScene, disposeScene, openScene, setTextScale, stopPreview, swapBackgrounds } from './ui/preview';
 import { setProgress, showError } from './ui/status';
 
@@ -35,7 +35,10 @@ async function init() {
     showError((e as Error).message + '. اتأكد من الإنترنت وحدّث الصفحة.');
   }
   support = await exportSupport();
-  if (!support) {
+  if (support) {
+    const { video } = support;
+    limitResolutions((r) => !!video[r]);
+  } else {
     supportBox.hidden = false;
     supportBox.textContent = 'المتصفح ده مش بيدعم تصدير الفيديو. المعاينة شغالة، بس للتنزيل استخدم Chrome أو Edge على الكمبيوتر أو أندرويد، أو Safari 16.4 وأحدث.';
   }
@@ -95,7 +98,8 @@ exportBtn.addEventListener('click', async () => {
   setLocked(true);
   try {
     const { surah, from, to } = currentChoices();
-    await downloadVideo(scene, support, `surah-${surah}-${from}-${to}-${scene.format}.mp4`);
+    const resolution = currentResolution();
+    await downloadVideo(scene, support, resolution, `surah-${surah}-${from}-${to}-${scene.format}-${resolution}p.mp4`);
   } catch (err) {
     setProgress(null);
     showError('حصلت مشكلة وإحنا بنعمل الفيديو: ' + (err as Error).message);

@@ -1,10 +1,15 @@
 import type { Ayah } from '../api';
 
 export type Format = 'portrait' | 'landscape';
-export const SIZES: Record<Format, { w: number; h: number }> = {
-  portrait: { w: 720, h: 1280 },
-  landscape: { w: 1280, h: 720 },
-};
+/** Output resolution: the short side of the frame in pixels. */
+export type Resolution = 720 | 1080;
+/** The preview always uses this, and text is laid out for it and scaled up, so every resolution looks the same. */
+export const BASE: Resolution = 720;
+
+export function frameSize(format: Format, resolution: Resolution): { w: number; h: number } {
+  const long = (resolution * 16) / 9;
+  return format === 'portrait' ? { w: resolution, h: long } : { w: long, h: resolution };
+}
 export const FPS = 30;
 export const SAMPLE_RATE = 44100;
 /** Silence added after each ayah so the text does not vanish the moment the voice stops. */

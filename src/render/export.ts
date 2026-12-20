@@ -3,28 +3,34 @@ import { fixAvccColour } from './avcc';
 import type { Shot } from './plan';
 import { drawFrame, type TextScene } from './draw';
 import { FrameReader } from './frames';
-import { FPS, SAMPLE_RATE } from './timeline';
+import { BASE, FPS, frameSize, SAMPLE_RATE, type Resolution } from './timeline';
 
-// 720x1280 and 1280x720 have the same macroblock count, so one support check covers both formats.
-const W = 720;
-const H = 1280;
+const BITRATE: Record<Resolution, number> = { 720: 4_000_000, 1080: 8_000_000 };
 
 const VIDEO_CODECS = ['avc1.640028', 'avc1.4d0028', 'avc1.42001f'];
 
 /** The codecs this browser can export with. */
 export interface ExportSupport {
-  video: string;
+  /** H.264 profile for each resolution that can be encoded; 720p is always there. */
+  video: Partial<Record<Resolution, string>>;
   audio: 'aac' | 'opus';
+}
+
+async function videoCodec(resolution: Resolution): Promise<string | undefined> {
+  for (const codec of VIDEO_CODECS) {
+    const checks = await Promise.all((['portrait', 'landscape'] as const).map((format) => {
+      const { w, h } = frameSize(format, resolution);
+      return VideoEncoder.isConfigSupported({ codec, width: w, height: h, bitrate: BITRATE[resolution], framerate: FPS });
+    }));
+    if (checks.every((r) => r.supported)) return codec;
+  }
+  return undefined;
 }
 
 export async function exportSupport(): Promise<ExportSupport | null> {
   if (typeof VideoEncoder === 'undefined' || typeof AudioEncoder === 'undefined') return null;
-  let video = '';
-  for (const codec of VIDEO_CODECS) {
-    const r = await VideoEncoder.isConfigSupported({ codec, width: W, height: H, bitrate: 4_000_000, framerate: FPS });
-    if (r.supported) { video = codec; break; }
-  }
-  if (!video) return null;
+  const video = { 720: await videoCodec(720), 1080: await videoCodec(1080) };
+  if (!video[BASE]) return null;
   for (const [audio, codec] of [['aac', 'mp4a.40.2'], ['opus', 'opus']] as const) {
     const r = await AudioEncoder.isConfigSupported({ codec, sampleRate: SAMPLE_RATE, numberOfChannels: 2, bitrate: 128_000 });
     if (r.supported) return { video, audio };
@@ -65,8 +71,11 @@ export async function exportMp4(
   shots: Shot[],
   canvas: HTMLCanvasElement,
   support: ExportSupport,
+  resolution: Resolution,
   onProgress: (fraction: number) => void,
 ): Promise<Blob> {
+  const codec = support.video[resolution];
+  if (!codec) throw new Error('المتصفح ده مش بيدعم الدقة دي');
   const ctx = canvas.getContext('2d')!;
   const width = canvas.width;
   const height = canvas.height;
@@ -90,12 +99,12 @@ export async function exportMp4(
     },
     error: (e) => { failure = e; },
   });
-  venc.configure({ codec: support.video, width, height, bitrate: 4_000_000, framerate: FPS });
+  venc.configure({ codec, width, height, bitrate: BITRATE[resolution], framerate: FPS });
 
   const audioDone = encodeAudio(muxer, scene.tl.audio, support.audio);
 
   const frameCount = Math.ceil(scene.tl.duration * FPS);
-  const reader = new FrameReader(shots, frameCount);
+  const reader = new FrameReader(shots, frameCount, resolution);
   try {
     for (let frame = 0; frame < frameCount; frame++) {
       if (failure) throw failure;

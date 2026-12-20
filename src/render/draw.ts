@@ -1,5 +1,5 @@
 import type { Layer } from './backgrounds';
-import { FADE, segmentAt, type Format, type Segment, type Timeline } from './timeline';
+import { BASE, FADE, segmentAt, type Format, type Segment, type Timeline } from './timeline';
 
 const AR_FONT = '"Amiri Quran", "Amiri", serif';
 const TR_FONT = '"Source Serif 4", Georgia, serif';
@@ -65,6 +65,9 @@ const arNum = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨
 /** The ayah followed by its end-of-ayah medallion, which is glued to the last word. */
 const ayahText = (seg: Segment) => `${seg.ayah.text}\u00A0\u06DD${arNum(seg.ayah.number)}`;
 
+/** How much larger the frame is than the one the text is laid out for. */
+const zoom = (ctx: CanvasRenderingContext2D) => Math.min(ctx.canvas.width, ctx.canvas.height) / BASE;
+
 interface TextPlan {
   key: string;
   tl: Timeline;
@@ -75,11 +78,12 @@ let plan: TextPlan | null = null;
 
 /** One text size for the whole video. Only an unusually long ayah may be smaller than the rest. */
 function textPlan(ctx: CanvasRenderingContext2D, scene: TextScene): TextPlan {
-  const key = `${scene.format}|${scene.textScale}|${scene.translationRtl}`;
+  const k = zoom(ctx);
+  const key = `${k}|${scene.format}|${scene.textScale}|${scene.translationRtl}`;
   if (plan?.key === key && plan.tl === scene.tl) return plan;
   const L = LAYOUT[scene.format];
-  const maxW = ctx.canvas.width * L.width;
-  const maxH = ctx.canvas.height * L.height;
+  const maxW = (ctx.canvas.width / k) * L.width;
+  const maxH = (ctx.canvas.height / k) * L.height;
   const base = Math.round(L.size * scene.textScale);
   const trFont = scene.translationRtl ? TR_FONT_RTL : TR_FONT;
 
@@ -106,15 +110,15 @@ function textPlan(ctx: CanvasRenderingContext2D, scene: TextScene): TextPlan {
 
 const widest = (ctx: CanvasRenderingContext2D, lines: string[]) => Math.max(0, ...lines.map((l) => ctx.measureText(l).width));
 
-/** A soft dark area in the middle of the frame, so the colours of the background do not mix with the text. */
-function drawShade(ctx: CanvasRenderingContext2D, rx: number, ry: number) {
+/** A soft dark area around a point, so the colours of the background do not mix with the text. */
+function drawShade(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number) {
   const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
   g.addColorStop(0, 'rgba(0,0,0,0.45)');
   g.addColorStop(0.5, 'rgba(0,0,0,0.38)');
   g.addColorStop(0.8, 'rgba(0,0,0,0.14)');
   g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.save();
-  ctx.translate(ctx.canvas.width / 2, ctx.canvas.height / 2);
+  ctx.translate(x, y);
   ctx.scale(rx, ry);
   ctx.fillStyle = g;
   ctx.fillRect(-1, -1, 2, 2);
@@ -127,12 +131,14 @@ function textImage(target: CanvasRenderingContext2D, scene: TextScene, seg: Segm
   const cached = p.images.get(seg.index);
   if (cached) return cached;
 
-  const W = target.canvas.width;
-  const H = target.canvas.height;
+  const k = zoom(target);
   const canvas = document.createElement('canvas');
-  canvas.width = W;
-  canvas.height = H;
+  canvas.width = target.canvas.width;
+  canvas.height = target.canvas.height;
   const ctx = canvas.getContext('2d')!;
+  ctx.scale(k, k);
+  const W = canvas.width / k;
+  const H = canvas.height / k;
   const maxW = W * LAYOUT[scene.format].width;
   const size = p.sizes[seg.index];
   const trFont = scene.translationRtl ? TR_FONT_RTL : TR_FONT;
@@ -154,9 +160,10 @@ function textImage(target: CanvasRenderingContext2D, scene: TextScene, seg: Segm
   const textH = ar.length * arLH + gap + tr.length * trLH;
   let y = H / 2 - textH / 2;
 
-  drawShade(ctx, textW * 0.75 + size * 4, textH * 0.75 + size * 3);
+  drawShade(ctx, W / 2, H / 2, textW * 0.75 + size * 4, textH * 0.75 + size * 3);
   ctx.shadowColor = 'rgba(0,0,0,0.85)';
-  ctx.shadowBlur = 12;
+  // Shadows ignore the canvas scale.
+  ctx.shadowBlur = 12 * k;
 
   ctx.fillStyle = '#fff';
   ctx.font = `${size}px ${AR_FONT}`;

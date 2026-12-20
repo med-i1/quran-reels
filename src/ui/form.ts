@@ -1,6 +1,6 @@
 import { fetchSurahs, type SurahInfo } from '../api';
 import { RECITERS, TRANSLATIONS } from '../data/reciters';
-import type { Format } from '../render/timeline';
+import type { Format, Resolution } from '../render/timeline';
 import { $ } from './dom';
 
 const MAX_AYAHS = 20;
@@ -21,6 +21,14 @@ TRANSLATIONS.forEach((t) => trSel.add(new Option(t.name, t.id)));
 const radio = (name: string) => (form.querySelector(`input[name="${name}"]:checked`) as HTMLInputElement).value;
 export const currentFormat = () => radio('format') as Format;
 export const currentTextScale = () => +radio('size');
+export const currentResolution = () => +radio('resolution') as Resolution;
+
+/** Leaves only the resolutions this browser can export. */
+export function limitResolutions(supported: (r: Resolution) => boolean) {
+  form.querySelectorAll<HTMLInputElement>('input[name="resolution"]').forEach((el) => {
+    el.disabled = !supported(+el.value as Resolution);
+  });
+}
 
 /** Everything chosen in the form right now. */
 export function currentChoices() {

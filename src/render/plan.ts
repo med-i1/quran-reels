@@ -1,11 +1,14 @@
 import clips from '../data/backgrounds.json' with { type: 'json' };
-import { FADE, type Format, type Segment } from './timeline.ts';
+import { FADE, type Format, type Resolution, type Segment } from './timeline.ts';
 
 export interface Clip {
   id: string;
   orientation: Format;
   title: string;
+  /** 720p file. */
   url: string;
+  /** 1080p file; a few clips have none. */
+  hd?: string;
   page: string;
   /** Length of the source file in seconds. */
   duration: number;
@@ -31,6 +34,8 @@ const MIN_CLIP = 7;
 /** Never touch the very last frames of a file. */
 const TAIL = 0.25;
 
+export const clipUrl = (clip: Clip, resolution: Resolution) => (resolution > 720 && clip.hd) || clip.url;
+
 function shuffle<T>(list: T[]): T[] {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) {
@@ -55,18 +60,21 @@ function mix(clips: Clip[], before?: string): Clip[] {
   return out;
 }
 
-/** One clip per place first; other clips of a place already shown come only after everything else. */
+/** One clip per place that has a 1080p file, then the places that only have 720p, then other clips of a place already shown. */
 function order(clips: Clip[]): Clip[] {
   const seen = new Set<number>();
-  const later: Clip[] = [];
-  const first = shuffle(clips).filter((c) => {
+  const again: Clip[] = [];
+  const unique = shuffle(clips).filter((c) => {
     if (c.place === undefined) return true;
-    if (seen.has(c.place)) { later.push(c); return false; }
+    if (seen.has(c.place)) { again.push(c); return false; }
     seen.add(c.place);
     return true;
   });
-  const head = mix(first);
-  return [...head, ...mix(later, head[head.length - 1]?.kind)];
+  const out: Clip[] = [];
+  for (const group of [unique.filter((c) => c.hd), unique.filter((c) => !c.hd), again]) {
+    out.push(...mix(group, out[out.length - 1]?.kind));
+  }
+  return out;
 }
 
 function tryPlan(segments: Segment[], queue: Clip[], rate: number, cap: number): Shot[] | null {

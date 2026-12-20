@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { planShots, shotIndexAt, type Shot } from '../src/render/plan.ts';
-import { FADE, type Format, type Segment } from '../src/render/timeline.ts';
+import { clipUrl, planShots, shotIndexAt, type Shot } from '../src/render/plan.ts';
+import { FADE, frameSize, type Format, type Segment } from '../src/render/timeline.ts';
 
 const FORMATS: Format[] = ['portrait', 'landscape'];
 /** planShots picks clips at random, so every rule is checked over many draws. */
@@ -73,6 +73,26 @@ test('a normal video never shows the same place twice', () => {
     const places = shots.flatMap((s) => (s.clip.place === undefined ? [] : [s.clip.place]));
     assert.equal(new Set(places).size, places.length);
   });
+});
+
+test('a video of two minutes uses only clips that also exist in 1080p', () => {
+  forEveryPlan(even(10, 12), (shots) => {
+    for (const s of shots) assert.ok(s.clip.hd, `${s.clip.id} has no 1080p file`);
+  });
+});
+
+test('a clip is streamed in the chosen resolution, or in 720p when that is all there is', () => {
+  const clip = planShots(segments(5), 'portrait')[0].clip;
+  assert.equal(clipUrl({ ...clip, hd: 'big.mp4' }, 1080), 'big.mp4');
+  assert.equal(clipUrl({ ...clip, hd: 'big.mp4' }, 720), clip.url);
+  assert.equal(clipUrl({ ...clip, hd: undefined }, 1080), clip.url);
+});
+
+test('the frame has the chosen resolution on its short side', () => {
+  assert.deepEqual(frameSize('portrait', 720), { w: 720, h: 1280 });
+  assert.deepEqual(frameSize('landscape', 720), { w: 1280, h: 720 });
+  assert.deepEqual(frameSize('portrait', 1080), { w: 1080, h: 1920 });
+  assert.deepEqual(frameSize('landscape', 1080), { w: 1920, h: 1080 });
 });
 
 test('a normal video plays at full speed with shots of at most 20 seconds', () => {

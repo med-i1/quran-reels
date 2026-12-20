@@ -1,7 +1,7 @@
 import { ShotPlayer } from '../render/backgrounds';
 import { drawFrame, type TextScene } from '../render/draw';
 import { planShots } from '../render/plan';
-import { SIZES, type Format } from '../render/timeline';
+import { BASE, frameSize, type Format, type Resolution } from '../render/timeline';
 import { $ } from './dom';
 
 /** A moment when the first ayah is fully visible, used for the paused preview. */
@@ -23,9 +23,10 @@ let playing: { src: AudioBufferSourceNode; startedAt: number } | null = null;
 
 export const currentScene = () => scene;
 
-export function applyFormat(format: Format) {
-  canvas.width = SIZES[format].w;
-  canvas.height = SIZES[format].h;
+export function applyFormat(format: Format, resolution: Resolution = BASE) {
+  const { w, h } = frameSize(format, resolution);
+  canvas.width = w;
+  canvas.height = h;
   stage.classList.toggle('landscape', format === 'landscape');
 }
 

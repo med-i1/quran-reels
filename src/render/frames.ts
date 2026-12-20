@@ -1,7 +1,7 @@
 import { MP4, Input, UrlSource, VideoSampleSink, type VideoSample } from 'mediabunny';
 import type { Layer } from './backgrounds';
-import { shotIndexAt, type Shot } from './plan';
-import { FADE, FPS } from './timeline';
+import { clipUrl, shotIndexAt, type Shot } from './plan';
+import { FADE, FPS, type Resolution } from './timeline';
 
 /** Decodes one shot frame by frame, streaming only the part of the file that is used. */
 class ShotFrames {
@@ -10,8 +10,8 @@ class ShotFrames {
   private pending: Promise<VideoSample | null>;
   private last: VideoSample | null = null;
 
-  constructor(shot: Shot, firstFrame: number, lastFrame: number) {
-    const input = new Input({ formats: [MP4], source: new UrlSource(shot.clip.url) });
+  constructor(shot: Shot, firstFrame: number, lastFrame: number, resolution: Resolution) {
+    const input = new Input({ formats: [MP4], source: new UrlSource(clipUrl(shot.clip, resolution)) });
     this.input = input;
     this.frames = (async () => {
       const track = await input.getPrimaryVideoTrack();
@@ -56,11 +56,13 @@ class ShotFrames {
 export class FrameReader {
   private shots: Shot[];
   private frameCount: number;
+  private resolution: Resolution;
   private open = new Map<number, ShotFrames>();
 
-  constructor(shots: Shot[], frameCount: number) {
+  constructor(shots: Shot[], frameCount: number, resolution: Resolution) {
     this.shots = shots;
     this.frameCount = frameCount;
+    this.resolution = resolution;
   }
 
   private get(i: number): ShotFrames {
@@ -69,7 +71,7 @@ export class FrameReader {
       const shot = this.shots[i];
       const first = Math.ceil(shot.start * FPS);
       const last = Math.min(this.frameCount - 1, Math.ceil((shot.end + FADE) * FPS));
-      s = new ShotFrames(shot, first, last);
+      s = new ShotFrames(shot, first, last, this.resolution);
       this.open.set(i, s);
     }
     return s;
