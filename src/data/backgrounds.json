@@ -9,15 +9,6 @@
   "kind": "night"
  },
  {
-  "id": "35150246",
-  "title": "starry night sky with moving stars",
-  "url": "https://videos.pexels.com/video-files/35150246/14890797_720_1280_30fps.mp4",
-  "page": "https://www.pexels.com/video/starry-night-sky-with-moving-stars-35150246/",
-  "orientation": "portrait",
-  "duration": 7.6,
-  "kind": "night"
- },
- {
   "id": "27638338",
   "title": "the milky way galaxy is shown in this image",
   "url": "https://videos.pexels.com/video-files/27638338/12191401_720_1280_25fps.mp4",
@@ -45,24 +36,6 @@
   "kind": "night"
  },
  {
-  "id": "16998437",
-  "title": "time lapse of a starry night sky",
-  "url": "https://videos.pexels.com/video-files/16998437/16998437-hd_720_1280_30fps.mp4",
-  "page": "https://www.pexels.com/video/time-lapse-of-a-starry-night-sky-16998437/",
-  "orientation": "portrait",
-  "duration": 9.0,
-  "kind": "night"
- },
- {
-  "id": "39361831",
-  "title": "beautiful timelapse of night sky star trails",
-  "url": "https://videos.pexels.com/video-files/39361831/16755260_720_1280_30fps.mp4",
-  "page": "https://www.pexels.com/video/beautiful-timelapse-of-night-sky-star-trails-39361831/",
-  "orientation": "portrait",
-  "duration": 7.57,
-  "kind": "night"
- },
- {
   "id": "35461866",
   "title": "night sky time lapse with shooting stars",
   "url": "https://videos.pexels.com/video-files/35461866/15024050_720_1280_24fps.mp4",
@@ -87,15 +60,6 @@
   "page": "https://www.pexels.com/video/yildiz-kaymasi-27741118/",
   "orientation": "portrait",
   "duration": 5.03,
-  "kind": "night"
- },
- {
-  "id": "40197917",
-  "title": "starry night sky time lapse with shooting stars",
-  "url": "https://videos.pexels.com/video-files/40197917/17173655_720_1280_30fps.mp4",
-  "page": "https://www.pexels.com/video/starry-night-sky-time-lapse-with-shooting-stars-40197917/",
-  "orientation": "portrait",
-  "duration": 13.73,
   "kind": "night"
  },
  {
@@ -150,24 +114,6 @@
   "page": "https://www.pexels.com/video/sunset-side-of-the-river-19865470/",
   "orientation": "portrait",
   "duration": 89.92,
-  "kind": "sunset"
- },
- {
-  "id": "17804339",
-  "title": "the sun is shining through the clouds on a mountain",
-  "url": "https://videos.pexels.com/video-files/17804339/17804339-hd_720_1280_60fps.mp4",
-  "page": "https://www.pexels.com/video/the-sun-is-shining-through-the-clouds-on-a-mountain-17804339/",
-  "orientation": "portrait",
-  "duration": 11.85,
-  "kind": "sunset"
- },
- {
-  "id": "40482352",
-  "title": "stunning sunset over mountain landscape",
-  "url": "https://videos.pexels.com/video-files/40482352/17299312_720_1280_30fps.mp4",
-  "page": "https://www.pexels.com/video/stunning-sunset-over-mountain-landscape-40482352/",
-  "orientation": "portrait",
-  "duration": 20.73,
   "kind": "sunset"
  },
  {
@@ -479,15 +425,6 @@
   "kind": "night"
  },
  {
-  "id": "18358235",
-  "orientation": "landscape",
-  "title": "timelapse of the starry milky way seen from the beach",
-  "url": "https://videos.pexels.com/video-files/18358235/18358235-hd_1280_720_24fps.mp4",
-  "page": "https://www.pexels.com/video/timelapse-of-the-starry-milky-way-seen-from-the-beach-18358235/",
-  "duration": 7.46,
-  "kind": "night"
- },
- {
   "id": "10719866",
   "orientation": "landscape",
   "title": "time lapse of night sky with stars and clouds",
@@ -568,15 +505,6 @@
   "page": "https://www.pexels.com/video/time-lapse-video-of-sky-during-night-time-8471369/",
   "duration": 22.29,
   "kind": "night"
- },
- {
-  "id": "16058046",
-  "orientation": "landscape",
-  "title": "time lapse of the sun setting over a mountain landscape",
-  "url": "https://videos.pexels.com/video-files/16058046/16058046-hd_1280_720_30fps.mp4",
-  "page": "https://www.pexels.com/video/time-lapse-of-the-sun-setting-over-a-mountain-landscape-16058046/",
-  "duration": 16.53,
-  "kind": "sunset"
  },
  {
   "id": "39137860",
@@ -666,15 +594,6 @@
   "url": "https://videos.pexels.com/video-files/33431344/14227829_1280_720_30fps.mp4",
   "page": "https://www.pexels.com/video/serene-mountain-sunset-with-lush-forest-view-33431344/",
   "duration": 10.23,
-  "kind": "sunset"
- },
- {
-  "id": "9244200",
-  "orientation": "landscape",
-  "title": "a beautiful view during sunset",
-  "url": "https://videos.pexels.com/video-files/9244200/9244200-hd_1280_720_30fps.mp4",
-  "page": "https://www.pexels.com/video/a-beautiful-view-during-sunset-9244200/",
-  "duration": 361.77,
   "kind": "sunset"
  },
  {

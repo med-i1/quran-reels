@@ -113,8 +113,8 @@ test('a recitation near the size of the library slows the clips down instead of 
 });
 
 test('clips are slowed down no more than needed', () => {
-  // 900 s is more than the portrait clips last at full speed, and less than they last at 0.75.
-  const shots = planShots(segments(900), 'portrait');
+  // 800 s is more than the portrait clips last at full speed, and less than they last at 0.75.
+  const shots = planShots(segments(800), 'portrait');
   assert.ok(shots.every((s) => s.rate === 0.75));
 });
 

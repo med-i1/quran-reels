@@ -104,6 +104,23 @@ function textPlan(ctx: CanvasRenderingContext2D, scene: TextScene): TextPlan {
   return plan;
 }
 
+const widest = (ctx: CanvasRenderingContext2D, lines: string[]) => Math.max(0, ...lines.map((l) => ctx.measureText(l).width));
+
+/** A soft dark area in the middle of the frame, so the colours of the background do not mix with the text. */
+function drawShade(ctx: CanvasRenderingContext2D, rx: number, ry: number) {
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+  g.addColorStop(0, 'rgba(0,0,0,0.45)');
+  g.addColorStop(0.5, 'rgba(0,0,0,0.38)');
+  g.addColorStop(0.8, 'rgba(0,0,0,0.14)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.save();
+  ctx.translate(ctx.canvas.width / 2, ctx.canvas.height / 2);
+  ctx.scale(rx, ry);
+  ctx.fillStyle = g;
+  ctx.fillRect(-1, -1, 2, 2);
+  ctx.restore();
+}
+
 /** Text is laid out once per ayah and reused, so it cannot shift between frames. */
 function textImage(target: CanvasRenderingContext2D, scene: TextScene, seg: Segment): HTMLCanvasElement {
   const p = textPlan(target, scene);
@@ -122,19 +139,24 @@ function textImage(target: CanvasRenderingContext2D, scene: TextScene, seg: Segm
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.shadowColor = 'rgba(0,0,0,0.6)';
-  ctx.shadowBlur = 12;
-
   ctx.direction = 'rtl';
   ctx.font = `${size}px ${AR_FONT}`;
   const ar = wrapBalanced(ctx, ayahText(seg), maxW);
   ctx.font = `${trSize(size)}px ${trFont}`;
   const tr = seg.ayah.translation ? wrapBalanced(ctx, seg.ayah.translation, maxW) : [];
+  const trW = widest(ctx, tr);
+  ctx.font = `${size}px ${AR_FONT}`;
+  const textW = Math.max(trW, widest(ctx, ar));
 
   const arLH = size * AR_LINE;
   const trLH = trSize(size) * TR_LINE;
   const gap = tr.length ? size * 0.4 : 0;
-  let y = H / 2 - (ar.length * arLH + gap + tr.length * trLH) / 2;
+  const textH = ar.length * arLH + gap + tr.length * trLH;
+  let y = H / 2 - textH / 2;
+
+  drawShade(ctx, textW * 0.75 + size * 4, textH * 0.75 + size * 3);
+  ctx.shadowColor = 'rgba(0,0,0,0.85)';
+  ctx.shadowBlur = 12;
 
   ctx.fillStyle = '#fff';
   ctx.font = `${size}px ${AR_FONT}`;
@@ -145,7 +167,6 @@ function textImage(target: CanvasRenderingContext2D, scene: TextScene, seg: Segm
   y += gap;
   ctx.direction = scene.translationRtl ? 'rtl' : 'ltr';
   ctx.font = `${trSize(size)}px ${trFont}`;
-  ctx.fillStyle = 'rgba(255,255,255,0.9)';
   for (const l of tr) {
     ctx.fillText(l, W / 2, y + trLH / 2);
     y += trLH;
@@ -179,7 +200,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, scene: TextScene, t: nu
   const H = ctx.canvas.height;
   if (layers.length) {
     layers.forEach((l) => drawCover(ctx, l));
-    ctx.fillStyle = 'rgba(0,0,0,0.42)';
+    ctx.fillStyle = 'rgba(0,0,0,0.5)';
     ctx.fillRect(0, 0, W, H);
   } else {
     ctx.fillStyle = '#111';
