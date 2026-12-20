@@ -1,5 +1,6 @@
 import { MP4, Input, UrlSource, VideoSampleSink, type VideoSample } from 'mediabunny';
-import { shotIndexAt, type Layer, type Shot } from './backgrounds';
+import type { Layer } from './backgrounds';
+import { shotIndexAt, type Shot } from './plan';
 import { FADE, FPS } from './timeline';
 
 /** Decodes one shot frame by frame, streaming only the part of the file that is used. */

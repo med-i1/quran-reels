@@ -13,6 +13,7 @@ Audio and backgrounds are streamed when a video is made; none are stored in this
 ```
 npm install
 npm run dev
+npm test
 ```
 
 To publish, run `npm run build` and push the contents of `dist` to the `gh-pages` branch.

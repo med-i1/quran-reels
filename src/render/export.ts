@@ -1,6 +1,6 @@
 import { ArrayBufferTarget, Muxer } from 'mp4-muxer';
 import { fixAvccColour } from './avcc';
-import type { Shot } from './backgrounds';
+import type { Shot } from './plan';
 import { drawFrame, type TextScene } from './draw';
 import { FrameReader } from './frames';
 import { FPS, SAMPLE_RATE } from './timeline';
@@ -11,7 +11,13 @@ const H = 1280;
 
 const VIDEO_CODECS = ['avc1.640028', 'avc1.4d0028', 'avc1.42001f'];
 
-export async function exportSupport(): Promise<{ video: string; audio: 'aac' | 'opus' } | null> {
+/** The codecs this browser can export with. */
+export interface ExportSupport {
+  video: string;
+  audio: 'aac' | 'opus';
+}
+
+export async function exportSupport(): Promise<ExportSupport | null> {
   if (typeof VideoEncoder === 'undefined' || typeof AudioEncoder === 'undefined') return null;
   let video = '';
   for (const codec of VIDEO_CODECS) {
@@ -58,7 +64,7 @@ export async function exportMp4(
   scene: TextScene,
   shots: Shot[],
   canvas: HTMLCanvasElement,
-  support: { video: string; audio: 'aac' | 'opus' },
+  support: ExportSupport,
   onProgress: (fraction: number) => void,
 ): Promise<Blob> {
   const ctx = canvas.getContext('2d')!;
